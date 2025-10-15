@@ -1,0 +1,181 @@
+Here’s a **ready-to-use `README.md`** tailored for your lab document that explains how to run the secure To-Do app, including setup, deployment, and testing instructions. It’s concise and beginner-friendly.
+
+---
+
+```markdown
+# 🧱 Secure To-Do Application Lab
+
+This project demonstrates a secure To-Do web application deployed using **Docker** and **Kubernetes (Minikube)**.  
+The lab focuses on **containerization, orchestration, and secure coding practices** including JWT authentication, password hashing, and input sanitization.
+
+---
+
+## 📦 Features
+
+- User authentication using JWT and bcrypt  
+- Input sanitization to prevent XSS  
+- Task persistence using local file storage  
+- Containerized with Docker  
+- Deployed on Kubernetes via Minikube  
+
+---
+
+## 🧰 Prerequisites
+
+- **Docker Desktop** (running with WSL2 backend)  
+- **Minikube** ([Install guide](https://minikube.sigs.k8s.io/docs/start/))  
+- **kubectl** (Kubernetes CLI)  
+- **WSL2 (Ubuntu)** terminal for running commands  
+
+---
+
+## 📂 Folder Structure
+
+```
+
+secure-todo-app/
+│
+├── Dockerfile
+├── k8s.yaml
+├── package.json
+├── package-lock.json
+├── server.js
+├── index.html
+├── data/               # stores task data persistently
+└── README.md           # this file
+
+````
+
+---
+
+## 🚀 Deployment Steps
+
+### 1️⃣ Start Docker and Minikube
+```bash
+# Delete any previous Minikube cluster
+minikube delete
+
+# Start a fresh cluster
+minikube start --driver=docker
+````
+
+---
+
+### 2️⃣ Build Docker image inside Minikube
+
+```bash
+eval $(minikube -p minikube docker-env)
+docker build -t secure-todo-app:latest .
+```
+
+---
+
+### 3️⃣ Deploy on Kubernetes
+
+```bash
+kubectl apply -f k8s.yaml
+```
+
+Check pods:
+
+```bash
+kubectl get pods
+```
+
+All pods should show **STATUS = Running**
+
+---
+
+### 4️⃣ Access the App Locally
+
+Forward the Kubernetes service port:
+
+```bash
+kubectl port-forward svc/todo-service 30001:3000
+```
+
+Open your browser:
+
+```
+http://localhost:30001
+```
+
+---
+
+## 🧪 Test API Endpoints
+
+### Register
+
+```bash
+curl -X POST http://localhost:30001/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"janvi","password":"mypassword"}'
+```
+
+### Login
+
+```bash
+curl -X POST http://localhost:30001/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"janvi","password":"mypassword"}'
+```
+
+### Add Task
+
+```bash
+curl -X POST http://localhost:30001/tasks \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <your_token>" \
+  -d '{"title":"Buy groceries"}'
+```
+
+### Get Tasks
+
+```bash
+curl -X GET http://localhost:30001/tasks \
+  -H "Authorization: Bearer <your_token>"
+```
+
+---
+
+## 🧹 Cleanup
+
+```bash
+# Delete Minikube cluster
+minikube delete
+
+# Reset Docker environment
+eval $(minikube docker-env -u)
+
+# Remove all containers/images
+docker ps -q | xargs -r docker stop
+docker ps -a -q | xargs -r docker rm
+docker images -q | xargs -r docker rmi -f
+docker system prune -a --volumes -f
+```
+
+---
+
+## 🧭 Troubleshooting
+
+| Issue                              | Solution                                                    |
+| ---------------------------------- | ----------------------------------------------------------- |
+| Cannot connect to Docker daemon    | Start Docker Desktop and ensure WSL2 integration is enabled |
+| CrashLoopBackOff in pods           | Check logs: `kubectl logs <pod-name>`                       |
+| Service unreachable                | Make sure port-forward is running and pods are ready        |
+| Browser doesn’t open automatically | Open URL manually: `http://localhost:30001`                 |
+
+---
+
+## 🧑‍💻 Author
+
+**Janvi** – Lab experiment with GPT-5 mini assistant guidance
+
+```
+
+---
+
+If you want, I can also **add a one-page “Lab Instructions Summary”** with **steps and screenshots** to go directly in your lab report. This makes it perfect for submission.  
+
+Do you want me to create that?
+```

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2025-10-15T00:00:00.000Z" agent="5.0 (draw.io)" etag="iot-attack-tree" version="20.1.3" type="device">
+  <diagram id="iotAttackTree" name="IoT Attack Tree">
+    <mxGraphModel dx="1282" dy="714" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- Root -->
+        <mxCell id="root" value="Compromise IoT System" style="rounded=1;fillColor=#FFEB99;strokeColor=#D79B00;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch A1 -->
+        <mxCell id="A1" value="A1: Compromise User Accounts&#10;Score=12 (High)" style="rounded=1;fillColor=#FFD1D1;strokeColor=#D9534F;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_root_A1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333" edge="1" parent="1" source="root" target="A1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- A1 children -->
+        <mxCell id="A11" value="A1.1 Credential theft (phishing)&#10;L=3×I=4 → 12 (High)&#10;Mitigation: MFA, user training" style="rounded=1;fillColor=#FFECEC;strokeColor=#D9534F;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="260" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A1_A11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A1" target="A11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A12" value="A1.2 Brute-force weak passwords&#10;L=4×I=3 → 12 (High)&#10;Mitigation: strong password policy, rate-limiting" style="rounded=1;fillColor=#FFECEC;strokeColor=#D9534F;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="320" y="220" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A1_A12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A1" target="A12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch A2 -->
+        <mxCell id="A2" value="A2: Compromise Application / Auth&#10;Score=20 (Critical)" style="rounded=1;fillColor=#FFD1D1;strokeColor=#C12A2A;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_root_A2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333" edge="1" parent="1" source="root" target="A2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A21" value="A2.1 Weak JWT secret / key leak&#10;L=4×I=5 → 20 (Critical)&#10;Mitigation: enforce env secret, rotate keys" style="rounded=1;fillColor=#FFECEC;strokeColor=#C12A2A;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A2_A21" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A2" target="A21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A22" value="A2.2 Token replay / stolen token&#10;L=3×I=4 → 12 (High)&#10;Mitigation: token revocation, short expiry" style="rounded=1;fillColor=#FFECEC;strokeColor=#D9534F;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="720" y="220" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A2_A22" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A2" target="A22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch A3 -->
+        <mxCell id="A3" value="A3: Compromise Database&#10;Score=15 (High)" style="rounded=1;fillColor=#FFF2CC;strokeColor=#E68A00;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_root_A3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333" edge="1" parent="1" source="root" target="A3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A31" value="A3.1 Unauthorized DB access&#10;L=3×I=5 → 15 (High)&#10;Mitigation: DB auth, RBAC, ACLs" style="rounded=1;fillColor=#FFF9E6;strokeColor=#E68A00;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="260" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A3_A31" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A3" target="A31">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A32" value="A3.2 Injection (no validation)&#10;L=3×I=5 → 15 (High)&#10;Mitigation: parameterized queries, Joi validation" style="rounded=1;fillColor=#FFF9E6;strokeColor=#E68A00;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="320" y="420" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A3_A32" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A3" target="A32">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch A4 -->
+        <mxCell id="A4" value="A4: Compromise IoT Devices&#10;Score=20 (Critical)" style="rounded=1;fillColor=#FFD1D1;strokeColor=#C12A2A;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="360" y="320" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_root_A4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333" edge="1" parent="1" source="root" target="A4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A41" value="A4.1 Firmware / device creds compromise&#10;L=4×I=5 → 20 (Critical)&#10;Mitigation: secure provisioning, firmware signing" style="rounded=1;fillColor=#FFECEC;strokeColor=#C12A2A;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="300" y="420" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A4_A41" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A4" target="A41">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A42" value="A4.2 Device command tampering&#10;L=4×I=4 → 16 (High)&#10;Mitigation: TLS, message signing, device auth" style="rounded=1;fillColor=#FFECEC;strokeColor=#D9534F;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="720" y="420" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A4_A42" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A4" target="A42">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch A5 -->
+        <mxCell id="A5" value="A5: Denial of Service (DoS)&#10;Score=10 (High)" style="rounded=1;fillColor=#FFF2CC;strokeColor=#E68A00;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="660" y="120" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_root_A5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333" edge="1" parent="1" source="root" target="A5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="A51" value="A5.1 API flooding / resource exhaustion&#10;L=2×I=5 → 10 (High)&#10;Mitigation: rate limiting, autoscaling" style="rounded=1;fillColor=#FFF9E6;strokeColor=#E68A00;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="660" y="220" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_A5_A51" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#666666" edge="1" parent="1" source="A5" target="A51">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
